@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://tlqsmwsjeogudgijnpnu.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Repo Radar</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">R</span><span class="brand-name">Repo Radar</span></div>
+      <p class="side-label">Категории</p>
+      <nav class="cats" id="cats" aria-label="Категории"></nav>
+      <div class="side-foot">
+        <p class="side-label">Оформление</p>
+        <div class="seg" id="themes" role="group" aria-label="Тема"></div>
+        <button class="link" id="site-link" type="button">Аккаунт и чат на сайте <span class="ico" data-icon="external"></span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <div class="titlebar">
+          <h1 id="title">Все проекты</h1>
+          <p class="count" id="count" aria-live="polite"></p>
+        </div>
+        <div class="search">
+          <span class="ico" data-icon="search"></span>
+          <input id="q" type="search" maxlength="80" autocomplete="off" spellcheck="false"
+                 placeholder="Название, @ник или owner/repo" aria-label="Поиск проектов">
+          <kbd>Ctrl K</kbd>
+        </div>
+        <div class="filters">
+          <label class="field"><span>Язык</span>
+            <input id="lang" list="langs" maxlength="40" autocomplete="off" placeholder="Любой">
+            <datalist id="langs"></datalist>
+          </label>
+          <label class="field"><span>Сортировка</span>
+            <select id="sort"></select>
+          </label>
+          <label class="check"><input id="desc" type="checkbox"><span>Искать в описаниях</span></label>
+        </div>
+      </header>
+
+      <section class="results">
+        <div class="grid" id="grid"></div>
+        <div class="state" id="state" hidden></div>
+        <div class="more" id="more" hidden><button class="btn" id="more-btn" type="button">Показать ещё</button></div>
+        <div id="sentinel" aria-hidden="true"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+    <button class="icon-btn close" id="d-close" type="button" aria-label="Закрыть"><span class="ico" data-icon="close"></span></button>
+    <p class="d-owner" id="d-owner"></p>
+    <h2 id="d-title"></h2>
+    <p class="d-desc" id="d-desc"></p>
+    <dl class="stats" id="d-stats"></dl>
+    <div class="d-actions">
+      <button class="btn primary" id="d-open" type="button">Открыть на GitHub <span class="ico" data-icon="external"></span></button>
+      <button class="btn" id="d-copy" type="button"><span class="ico" data-icon="copy"></span> Копировать ссылку</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
