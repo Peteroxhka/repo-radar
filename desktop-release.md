@@ -1,9 +1,7 @@
-Native Windows x64 client, rebuilt from scratch.
+Fixes list scrolling: the mouse wheel and keyboard now scroll the project list (the page layout grew taller than the window, so nothing could scroll).
 
-- New interface: category sidebar, large search with Ctrl+K, language and sort filters, responsive project cards, a details panel and automatic loading while scrolling.
-- Themes: Auto (follows Windows), Dark, Light and Space. The choice is remembered.
-- Loading, empty and error states with a retry button; stale requests are cancelled when you type.
-- Links open only to GitHub and the Repo Radar site, in your default browser.
-- Requires Microsoft Edge WebView2 Runtime (included with Windows 11 and most Windows 10 installations).
+The header is more compact in short windows, and the minimum window height is now 620 px.
+
+Everything from v0.5.0 is unchanged: category sidebar, search (Ctrl+K), filters, details panel, four themes. Requires Microsoft Edge WebView2 Runtime.
 
 Account and chat are available on the website.

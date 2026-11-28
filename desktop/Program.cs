@@ -49,7 +49,7 @@ internal sealed class MainForm : Form
         this.smoke = smoke;
         Text = "Repo Radar";
         ClientSize = new Size(1280, 820);
-        MinimumSize = new Size(900, 560);
+        MinimumSize = new Size(900, 620);
         StartPosition = FormStartPosition.CenterScreen;
         BackColor = SystemIsDark ? Color.FromArgb(15, 17, 20) : Color.FromArgb(244, 246, 250);
         Controls.Add(web);
